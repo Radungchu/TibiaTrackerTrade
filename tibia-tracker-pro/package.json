@@ -1,0 +1,16 @@
+{
+  "name": "tibia-tracker-pro",
+  "version": "1.0.0",
+  "description": "Tibia Trade Tracker Pro - Tauri v2 + Radiantz HUD",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0",
+    "@tauri-apps/plugin-dialog": "^2.0.0",
+    "@tauri-apps/plugin-log": "^2.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}
