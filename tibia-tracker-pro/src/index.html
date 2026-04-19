@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trade Tracker - Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scanline"></div>
+  <div class="ticker-wrap">
+    <div class="ticker-content">TIBIA MARKET TRACKER /// MULTI-SERVER SYNC /// RADIANTZ HUD // LOCAL-FIRST /// PROFIT CALCULATOR /// DRIVE BACKUP /// TIBIA MARKET TRACKER /// MULTI-SERVER SYNC /// RADIANTZ HUD // LOCAL-FIRST /// PROFIT CALCULATOR /// DRIVE BACKUP ///</div>
+  </div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo"></div>
+      <button class="btn" style="margin-bottom:8px; padding: 36px 36px 0 0;" id="btnSync" title="Sync Drive">🔄</button>
+      <button class="btn" style="margin-bottom:8px; padding: 36px 36px 0 0;" id="btnProfiles" title="Perfis">📂</button>
+    </aside>
+    <main class="content">
+      <!-- STATS GRID -->
+      <div class="stat-grid" id="statsContainer">
+        <div class="stat-card">
+          <div class="stat-num" id="statTotalTrades">0</div>
+          <div class="stat-lbl">Total Trades</div>
+          <div class="stat-delta" id="statWinRate">0% WR</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statTotalProfit">0</div>
+          <div class="stat-lbl">Total Profit</div>
+          <div class="stat-delta" id="statProfitDelta">GP</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statVolume">0</div>
+          <div class="stat-lbl">Volume</div>
+          <div class="stat-delta" id="statVolumeDelta">GP</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statBestTrade">0</div>
+          <div class="stat-lbl">Best Trade</div>
+          <div class="stat-delta" id="statBestDelta">GP</div>
+        </div>
+      </div>
+      
+      <!-- WALLET PANEL -->
+      <div class="panel" data-lbl="WALLET">
+        <div id="walletList"></div>
+      </div>
+      
+      <!-- SAVED TEMPLATES PANEL -->
+      <div class="panel" data-lbl="SAVED TEMPLATES">
+        <div id="savedList"></div>
+      </div>
+      
+      <!-- PROFIT CALCULATOR PANEL -->
+      <div class="panel" data-lbl="PROFIT CALCULATOR">
+        <input type="text" id="calcItem" placeholder="ITEM (OPCIONAL)" list="items"><br>
+        <div class="grid-2">
+          <input type="number" id="calcQty" value="1" min="1" placeholder="QTY">
+          <input type="number" id="calcFee" value="2" step="0.1" readonly placeholder="FEE %">
+        </div>
+        <div class="grid-2">
+          <input type="number" id="calcBuy" placeholder="BUY OFFER (GP)">
+          <input type="number" id="calcSell" placeholder="SELL OFFER (GP)">
+        </div>
+        <div id="calcResult" class="result-box" style="display:none"></div>
+        <button class="btn" id="btnCalcUse" style="display:none; margin-top:8px;">APPLY TO TRADE</button>
+      </div>
+      
+      <!-- REGISTER OPERATION PANEL -->
+      <div class="panel" data-lbl="REGISTER OPERATION">
+        <div class="grid-2">
+          <button class="btn active" id="btnBuy">COMPRAR</button>
+          <button class="btn" id="btnSell">VENDER</button>
+        </div>
+        <input type="text" id="tradeItem" placeholder="ITEM" list="items"><br>
+        <div class="grid-2">
+          <input type="number" id="tradeQty" value="1" min="1" placeholder="QTY">
+          <input type="number" id="tradePrice" placeholder="PRICE (GP)">
+        </div>
+        <button class="btn" id="btnSubmitTrade" style="margin-top:8px;">EXECUTE TRADE</button>
+        <button class="btn" id="btnSaveTemplate" style="margin-top:8px;">SAVE TEMPLATE</button>
+      </div>
+      
+      <!-- TRADE HISTORY PANEL -->
+      <div class="panel" data-lbl="TRADE HISTORY">
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align:left; padding:4px; font-size:10px; color:var(--sec);">DATE</th>
+              <th style="text-align:left; padding:4px; font-size:10px; color:var(--sec);">TYPE</th>
+              <th style="text-align:left; padding:4px; font-size:10px; color:var(--sec);">ITEM</th>
+              <th style="text-align:left; padding:4px; font-size:10px; color:var(--sec);">QTY</th>
+              <th style="text-align:left; padding:4px; font-size:10px; color:var(--sec);">PROFIT</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+      
+      <!-- ACTION BUTTONS -->
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;">
+        <button class="btn" id="btnExportJson">BACKUP JSON</button>
+        <button class="btn" id="btnImportJson">IMPORT JSON</button>
+        <button class="btn" id="btnExportCsv">EXPORT CSV</button>
+        <button class="btn btn-danger" id="btnReset">RESET APP</button>
+      </div>
+    </main>
+  </div>
+  
+  <!-- DATALIST FOR ITEM AUTOCOMPLETE -->
+  <datalist id="items"></datalist>
+  
+  <!-- PROFILE MODAL -->
+  <div id="profileModal" class="modal-overlay" style="display:none;">
+    <div class="modal">
+      <div class="modal-title">SELECT PROFILE</div>
+      <div id="profileList"></div>
+      <div class="modal-buttons">
+        <input type="text" id="newProfileName" placeholder="NEW PROFILE NAME" style="flex:1;">
+        <button class="btn" id="btnCreateProfile">CREATE</button>
+        <button class="btn" id="btnCloseProfileModal">CLOSE</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- TEMPLATE NAME MODAL -->
+  <div id="templateModal" class="modal-overlay" style="display:none;">
+    <div class="modal">
+      <div class="modal-title">SAVE TEMPLATE</div>
+      <input type="text" id="templateName" placeholder="TEMPLATE NAME">
+      <div class="modal-buttons">
+        <button class="btn" id="btnConfirmSaveTemplate">SAVE</button>
+        <button class="btn" id="btnCancelTemplate">CANCEL</button>
+      </div>
+    </div>
+  </div>
+  
+  <script type="module" src="main.js"></script>
+</body>
+</html>
